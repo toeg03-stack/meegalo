@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطبوعة ميغالو | Meeghalo Press</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* المتغيرات (Colors) */
+        :root {
+            --primary-color: #1A2B4C; /* أزرق داكن */
+            --accent-color: #FF6B00;  /* برتقالي حيوي */
+            --bg-light: #F8F9FA;
+            --bg-dark: #0D1B2A;       /* لون الفوتر */
+            --text-dark: #333333;
+            --text-light: #777777;
+            --white: #FFFFFF;
+            --whatsapp-color: #25D366;
+            --facebook-color: #1877F2;
+            --instagram-color: #E4405F;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* Navigation Bar */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .nav-container {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; max-width: 1400px; margin: auto;
+        }
+        .logo { font-size: 24px; font-weight: 800; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--accent-color); }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: var(--primary-color); font-weight: 600; }
+        .nav-links a:hover { color: var(--accent-color); }
+        .contact-btn {
+            background-color: var(--whatsapp-color); color: var(--white);
+            padding: 8px 20px; border-radius: 25px; font-weight: 700;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .contact-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); color: var(--white); }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(rgba(26, 43, 76, 0.85), rgba(26, 43, 76, 0.85)), url('https://via.placeholder.com/1920x1080?text=Printing+Press+Background') center/cover;
+            height: 80vh; display: flex; align-items: center; text-align: center; color: var(--white); padding: 0 20px;
+        }
+        .hero-content { max-width: 800px; margin: auto; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; }
+        .hero h1 span { color: var(--accent-color); }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+        .btn-primary {
+            background-color: var(--accent-color); color: var(--white);
+            padding: 12px 30px; border-radius: 30px; font-weight: 700; font-size: 1.1rem; display: inline-block;
+        }
+        .btn-primary:hover { background-color: #e65c00; transform: translateY(-3px); color: var(--white); }
+
+        /* Sections General */
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary-color); position: relative; display: inline-block; }
+        .section-title h2::after {
+            content: ''; position: absolute; width: 50%; height: 3px; background-color: var(--accent-color); bottom: -10px; left: 25%;
+        }
+        section { padding: 80px 5%; max-width: 1400px; margin: auto; }
+
+        /* Products (اختصار للوقت في العرض - نفس كود المنتجات السابق) */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .product-card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; padding-bottom: 20px; transition: 0.3s; }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .product-img { width: 100%; height: 200px; object-fit: cover; }
+        .product-card h3 { color: var(--primary-color); margin: 15px 0 10px; font-size: 1.4rem; }
+        .product-card p { color: var(--text-light); padding: 0 15px; font-size: 0.95rem; }
+
+        /* Contact Section (جديد وحيوي) */
+        .contact-section { background-color: var(--white); }
+        .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .contact-card {
+            background: var(--bg-light); border-radius: 15px; padding: 30px 20px; text-align: center;
+            transition: 0.3s; border: 1px solid #eee; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .contact-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); background: var(--white); border-color: var(--accent-color); }
+        .contact-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--white); margin-bottom: 15px; }
+        .icon-phone { background-color: var(--primary-color); }
+        .icon-whatsapp { background-color: var(--whatsapp-color); }
+        .icon-location { background-color: var(--accent-color); }
+        .icon-social { background-color: #333; }
+        .contact-card h3 { font-size: 1.2rem; color: var(--primary-color); margin-bottom: 10px; }
+        .contact-card p, .contact-card a { color: var(--text-light); font-size: 1rem; font-weight: 600; }
+        .contact-card a:hover { color: var(--accent-color); }
+        
+        .social-mini-links { display: flex; gap: 10px; margin-top: 10px; }
+        .social-mini-links a { width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); }
+        .social-mini-links .fb { background-color: var(--facebook-color); }
+        .social-mini-links .ig { background-color: var(--instagram-color); }
+
+        /* Footer المحدث والمنظم */
+        footer { background-color: var(--bg-dark); color: #ccc; padding: 70px 5% 20px; font-size: 0.95rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1400px; margin: auto; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 40px; }
+        .footer-about h3 { font-size: 1.8rem; color: var(--white); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .footer-about h3 span { color: var(--accent-color); }
+        .footer-about p { line-height: 1.8; margin-bottom: 20px; }
+        
+        .footer-title { color: var(--white); font-size: 1.3rem; margin-bottom: 20px; position: relative; padding-bottom: 10px; }
+        .footer-title::after { content: ''; position: absolute; right: 0; bottom: 0; width: 40px; height: 2px; background-color: var(--accent-color); }
+        
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #ccc; display: flex; align-items: center; gap: 8px; }
+        .footer-links a::before { content: '\f104'; font-family: 'FontAwesome'; color: var(--accent-color); font-size: 0.8rem; transition: 0.3s; }
+        .footer-links a:hover { color: var(--accent-color); padding-right: 5px; } /* تأثير حركي عند المرور */
+        
+        .footer-hours li { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.1); padding: 8px 0; }
+        .footer-hours li span.closed { color: var(--accent-color); }
+
+        .footer-social { display: flex; gap: 15px; margin-top: 15px; }
+        .footer-social a {
+            width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-social a:hover.fb { background: var(--facebook-color); border-color: var(--facebook-color); transform: translateY(-5px); }
+        .footer-social a:hover.ig { background: var(--instagram-color); border-color: var(--instagram-color); transform: translateY(-5px); }
+        .footer-social a:hover.wa { background: var(--whatsapp-color); border-color: var(--whatsapp-color); transform: translateY(-5px); }
+
+        .copyright { text-align: center; padding-top: 25px; font-size: 0.9rem; color: #888; }
+        .copyright span { color: var(--accent-color); font-weight: bold; }
+
+        /* Responsive */
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--primary-color); cursor: pointer; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: var(--white); padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .contact-btn { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+               <img src="assets/logo.png" alt="ميغالو بريس" style="height: 50px; width: auto;">      Meegalo <span>ميغالو</span>
+            </div>
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">الرئيسية</a>
+                <a href="#portfolio">المنتجات</a>
+                <a href="#contact-us">تواصل معنا</a>
+            </nav>
+            <a href="https://wa.me/201202415174?text=أهلاً مطبعة ميغالو، لقد رأيت شيئ مميز علي الموقع، أود الاستفسار عن خدمات الطباعة." class="contact-btn" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> 01202415174
+            </a>
+            <div class="menu-toggle" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/hero.png'); 
+           background-size: cover; 
+           background-position: center; 
+           background-repeat: no-repeat;">
+        <div class="hero-content">
+            <h1>نخدم المطاعم والشركات <span>بجودة تفرق</span></h1>
+            <p>خيارك الأول في عالم الطباعة الأوفست والديجيتال. نخدم قطاع الأعمال والمطاعم بتقديم حلول طباعة ترويجية وتغليف بأعلى معايير الجودة التي تليق بعلامتك التجارية.</p>
+            <a href="#portfolio" class="btn-primary">استكشف خدماتنا</a>
+        </div>
+    </section>
+
+    <section id="portfolio" style="background-color: #fff; padding: 80px 5%;">
+    <div class="section-title">
+        <h2>سابقة أعمالنا</h2>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid">
+        
+        <div class="portfolio-item butter-paper">
+            <div class="img-container">
+                <img src="assets/portfolio/butter-paper/img1.jpg" alt="ورق زبدة ميغالو">
+                <div class="overlay"><span>ورق زبدة</span></div>
+            </div>
+        </div>
+
+        <div class="portfolio-item boxes">
+            <div class="img-container">
+                <img src="assets/portfolio/boxes/img1.jpg" alt="بوكسات مطاعم">
+                <div class="overlay"><span>بوكسات</span></div>
+            </div>
+        </div>
+
+        <div class="portfolio-item bags">
+            <div class="img-container">
+                <img src="assets/portfolio/bags/img1.jpg" alt="شنط ورقية">
+                <div class="overlay"><span>شنط ورقية</span></div>
+            </div>
+        </div>
+
+        <div class="portfolio-item business-cards">
+            <div class="img-container">
+                <img src="assets/portfolio/business-cards/img1.jpg" alt="كروت شخصية فاخرة">
+                <div class="overlay"><span>بيزنس كارد</span></div>
+            </div>
+        </div>
+
+        <div class="portfolio-item trophies">
+            <div class="img-container">
+                <img src="assets/portfolio/trophies/img1.jpg" alt="دروع تذكارية">
+                <div class="overlay"><span>دروع تقديرية</span></div>
+            </div>
+        </div>
+
+        <div class="portfolio-item trophies">
+            <div class="img-container">
+                <img src="assets/portfolio/gift/img1.jpg" alt="هدايا">
+                <div class="overlay"><span>هدايا</span></div>
+            </div>
+        </div>
+
+        </div>
+</section>
+
+<style>
+    /* تحسينات إضافية للتنسيق */
+    .portfolio-filters {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 8px 20px;
+        border: 2px solid #eee;
+        background: white;
+        color: var(--primary-color);
+        border-radius: 8px; 
+        cursor: pointer;
+        font-weight: 700;
+        transition: 0.3s;
+        font-size: 0.9rem;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+        background-color: var(--accent-color);
+        color: white;
+        border-color: var(--accent-color);
+    }
+
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .portfolio-item {
+        border-radius: 12px;
+        overflow: hidden;
+        height: 280px; 
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+    }
+
+    /* لضمان ثبات جودة ومقاس الصور مهما كانت أبعادها الأصلية */
+    .img-container {
+        width: 100%;
+        height: 100%;
+        background-color: #f0f0f0; /* خلفية مؤقتة حتى تحمل الصورة */
+    }
+
+    .img-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* الأهم لضبط المقاسات */
+        display: block;
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(26, 43, 76, 0.75);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: 0.4s;
+    }
+
+    .overlay span {
+        color: white;
+        font-weight: 700;
+        font-size: 1.1rem;
+        padding: 10px 20px;
+        border: 1.5px solid var(--white);
+        border-radius: 5px;
+    }
+
+    .portfolio-item:hover { transform: translateY(-5px); }
+    .portfolio-item:hover .overlay { opacity: 1; }
+</style>
+
+<script>
+    function filterPortfolio(category, event) {
+        const items = document.querySelectorAll('.portfolio-item');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        // تحديث زر الفلتر النشط
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+
+        items.forEach(item => {
+            // إضافة تأثير اختفاء تدريجي
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    item.style.display = 'none';
+                }
+            }, 300);
+        });
+    }
+</script>
+
+    <section id="contact-us" class="contact-section">
+        <div class="section-title">
+            <h2>نحن هنا لخدمتك</h2>
+        </div>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="contact-icon icon-phone">
+                    <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <h3>اتصل بنا مباشرة</h3>
+                <p>للطلبات والاستفسارات السريعة</p>
+                <a href="tel:+201202415174" dir="ltr" style="margin-top: 10px; display: inline-block;">+20 120 241 5174</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon icon-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <h3>راسلنا على واتساب</h3>
+                <p>أرسل تصميمك أو استفسارك الآن</p>
+                <a href="https://wa.me/201202415174?text=أهلاً مطبعة ميغالو، لقد رأيت شيئ مميز علي الموقع، أود الاستفسار عن خدمات الطباعة." target="_blank" style="margin-top: 10px; display: inline-block; color: var(--whatsapp-color);">اضغط هنا للمراسلة</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon icon-location">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <h3>شرفنا بالزيارة</h3>
+                <p>مقر المطبعة</p>
+                <a href="https://maps.google.com/?q=القاهرة,مصر" target="_blank" style="margin-top: 10px; display: inline-block;">افتح على خرائط جوجل</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon icon-social">
+                    <i class="fa-solid fa-hashtag"></i>
+                </div>
+                <h3>تابع أعمالنا</h3>
+                <p>على منصات التواصل الاجتماعي</p>
+                <div class="social-mini-links">
+                    <a href="https://www.facebook.com/profile.php?id=61569850205433" target="_blank" class="fb"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/meeghalo_24?igsh=enIxcHB3aHJkYXc1" target="_blank" class="ig"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@meegalo.press?is_from_webapp=1&sender_device=pc" target="_blank" class="ig"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3><img src="assets/logo2.png" alt="ميغالو بريس" style="height: 50px; width: auto;"> Meegalo </h3>
+                <p>طباعة أوفست وديجيتال بأعلى معايير الجودة. نحن هنا لنجعل هويتك التجارية تنبض بالحياة</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/profile.php?id=61569850205433" target="_blank class="fb" title="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/meeghalo_24?igsh=enIxcHB3aHJkYXc1" target="_blank class="ig" title="انستجرام"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/201202415174" class="wa" title="واتساب" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.tiktok.com/@meegalo.press?is_from_webapp=1&sender_device=pc" target="_blank" class="ig"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">روابط هامة</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#portfolio">أقسام المطبوعات</a></li>
+                    <li><a href="#portfolio">سابقة الأعمال</a></li>
+                    <li><a href="#contact-us">تواصل معنا الآن</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">خدماتنا</h4>
+                <ul class="footer-links">
+                    <li><a href="portfolio">مطبوعات المطاعم (ورق زبدة، منيوهات)</a></li>
+                    <li><a href="portfolio">التغليف (بوكسات، شنط ورقية)</a></li>
+                    <li><a href="portfolio">مطبوعات الشركات (فواتير، بروشورات)</a></li>
+                    <li><a href="portfolio">الاستيكرات والملصقات</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">مواعيد العمل</h4>
+                <ul class="footer-hours">
+                    <li>السبت - الخميس <span>09:00 ص - 06:00 م</span></li>
+                    <li>الجمعة <span class="closed">مغلق</span></li>
+                </ul>
+                <p style="margin-top: 15px; color: #aaa; font-size: 0.9rem;">
+                    <i class="fa-solid fa-headset" style="color: var(--accent-color);"></i> خدمة العملاء متاحة للرد على الواتساب على مدار اليوم.
+                </p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 <span><a style="color: #e65c00;" href="https://thomaseg.netlify.app/"> ThomasLab's </a></span>. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
